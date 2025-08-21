@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, .2);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    z-index: 999;
+    transition: .3s;
+}
+
+.menu-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, .3);
+
+}
+
+.menu-btn span {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    transition: .3s;
+}
+
+/*close show*/
+.menu-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/*Фон меню*/
+.menu-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .8);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+    z-index: 90;
+}
+
+.menu-background.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.nav-lik {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 2.5rem;
+    font-weight: bold;
+    padding: 15px 30px 15px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.nav-lik::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    z-index: -1;
+    transition: .3s;
+}
+
+.nav-lik:hover::before {
+    left: 0;
+}
+
+.nav-lik:hover {
+    transform: translateX(20px) scale(1.1);
+    color: #ffffff;
+}
+
+/*Анимация меню*/
+.nav-lik {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: .4s;
+}
+
+.navigation.active .nav-link {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.navigation.active .nav-link:nth-child(1) {
+    transition-delay: .1s;
+}
+
+.navigation.active .nav-link:nth-child(2) {
+    transition-delay: .2s;
+}
+
+.navigation.active .nav-link:nth-child(3) {
+    transition-delay: 3s;
+}
+
+.navigation.active .nav-link:nth-child(4) {
+    transition-delay: .4s;
+}
+
+.navigation.active .nav-link:nth-child(5) {
+    transition-delay: .5s;
+}
+
+/*Адаптив*/
+@media (max-width: 768px) {
+    .nav-lik {
+        font-size: 2.0rem;
+        padding: 12px 20px;
+    }
+
+    .menu-btn {
+        top: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+    }
+}
